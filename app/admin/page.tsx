@@ -62,7 +62,8 @@ export default function AdminDashboard() {
             setCreateMsg(`✓ Classes created successfully!`)
             await fetchClasses()
         } catch (e: unknown) {
-            const msg = e instanceof Error ? e.message : String(e)
+            const anyErr = e as any
+            const msg = anyErr?.message || anyErr?.error_description || anyErr?.error || JSON.stringify(anyErr)
             setCreateMsg(`Error: ${msg}`)
         }
         setCreating(false)

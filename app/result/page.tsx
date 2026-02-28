@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { createClient } from '@/lib/supabase/client'
-import { calculateSummary, MARKS_MAX, PASS_MARK } from '@/lib/constants'
+import { calculateSummary, MARKS_MAX, PASS_MARK, INSTITUTION_NAME } from '@/lib/constants'
 import { Search, Printer, AlertCircle, GraduationCap, User, Hash, School, Calendar } from 'lucide-react'
 
 interface Subject { id: string; name: string; max_marks: number }
@@ -232,7 +232,7 @@ export default function ResultPage() {
                                                 color: 'white', fontWeight: 800, fontSize: '1.5rem'
                                             }}>R</div>
                                         </div>
-                                        <h2 style={{ fontSize: 'clamp(1rem, 4vw, 1.5rem)', fontWeight: 800, color: 'var(--primary)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>Hidayathul Islam Madrasa Purusharakatte - 9798</h2>
+                                        <h2 style={{ fontSize: 'clamp(1rem, 4vw, 1.5rem)', fontWeight: 800, color: 'var(--primary)', letterSpacing: '-0.01em', lineHeight: 1.3 }}>{INSTITUTION_NAME}</h2>
                                         <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', marginTop: '0.2rem' }}>Official Academic Result Portal</p>
                                         <div style={{
                                             display: 'inline-block', marginTop: '0.75rem',

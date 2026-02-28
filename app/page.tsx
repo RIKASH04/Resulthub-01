@@ -8,14 +8,13 @@ import { Search, ShieldCheck, GraduationCap, ArrowRight, Star } from 'lucide-rea
 import { createClient } from '@/lib/supabase/client'
 import { useEffect, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
+import { INSTITUTION_NAME } from '@/lib/constants'
 
 const FU = (delay: number) => ({
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.5, delay }
 })
-
-const INSTITUTION_NAME = 'Hidayathul Islam Madrasa Purusharakatte - 9798'
 
 const features = [
   { icon: Search, title: 'Instant Results', desc: 'Search by Register Number and get your marksheet instantly.', color: '#4F46E5' },

@@ -1,4 +1,5 @@
-export const ADMIN_EMAIL = 'resulthub001@gmail.com'
+export const ADMIN_EMAIL = process.env.NEXT_PUBLIC_ADMIN_EMAIL || ''
+export const INSTITUTION_NAME = 'Mueenul Islam Madrasa Padeel'
 
 export const MARKS_MAX = 50
 export const PASS_MARK = 18

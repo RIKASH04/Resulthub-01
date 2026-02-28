@@ -15,7 +15,7 @@ create table if not exists public.subjects (
   id uuid primary key default gen_random_uuid(),
   class_id uuid not null references public.classes(id) on delete cascade,
   name text not null,
-  max_marks integer not null default 100,
+  max_marks integer not null default 50,
   created_at timestamptz default now(),
   unique(class_id, name)
 );
@@ -49,7 +49,7 @@ create table if not exists public.result_summary (
   total integer not null default 0,
   max_total integer not null default 0,
   percentage numeric(5,2) not null default 0,
-  grade text not null default 'F',
+  grade text not null default 'D',
   status text not null default 'Fail' check (status in ('Pass', 'Fail')),
   updated_at timestamptz default now()
 );
@@ -96,29 +96,29 @@ create policy "Public read result_summary"
 -- Admin: Full access to classes
 create policy "Admin full access classes"
   on public.classes for all
-  using (auth.jwt() ->> 'email' = 'resulthub001@gmail.com')
-  with check (auth.jwt() ->> 'email' = 'resulthub001@gmail.com');
+  using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE')
+  with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE');
 
 -- Admin: Full access to subjects
 create policy "Admin full access subjects"
   on public.subjects for all
-  using (auth.jwt() ->> 'email' = 'resulthub001@gmail.com')
-  with check (auth.jwt() ->> 'email' = 'resulthub001@gmail.com');
+  using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE')
+  with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE');
 
 -- Admin: Full access to students
 create policy "Admin full access students"
   on public.students for all
-  using (auth.jwt() ->> 'email' = 'resulthub001@gmail.com')
-  with check (auth.jwt() ->> 'email' = 'resulthub001@gmail.com');
+  using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE')
+  with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE');
 
 -- Admin: Full access to marks
 create policy "Admin full access marks"
   on public.marks for all
-  using (auth.jwt() ->> 'email' = 'resulthub001@gmail.com')
-  with check (auth.jwt() ->> 'email' = 'resulthub001@gmail.com');
+  using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE')
+  with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE');
 
 -- Admin: Full access to result_summary
 create policy "Admin full access result_summary"
   on public.result_summary for all
-  using (auth.jwt() ->> 'email' = 'resulthub001@gmail.com')
-  with check (auth.jwt() ->> 'email' = 'resulthub001@gmail.com');
+  using (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE')
+  with check (auth.jwt() ->> 'email' = 'ADMIN_EMAIL_HERE');

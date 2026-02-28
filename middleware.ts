@@ -1,14 +1,24 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
-
-const ADMIN_EMAIL = 'resulthub001@gmail.com'
+import { ADMIN_EMAIL } from '@/lib/constants'
 
 export async function middleware(request: NextRequest) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+    // If Supabase is not configured, block admin and allow public pages
+    if (!url || !key) {
+        if (request.nextUrl.pathname.startsWith('/admin')) {
+            return NextResponse.redirect(new URL('/', request.url))
+        }
+        return NextResponse.next({ request })
+    }
+
     let supabaseResponse = NextResponse.next({ request })
 
     const supabase = createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL!,
-        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        url,
+        key,
         {
             cookies: {
                 getAll() {
@@ -29,7 +39,7 @@ export async function middleware(request: NextRequest) {
 
     // Protect admin routes
     if (request.nextUrl.pathname.startsWith('/admin')) {
-        if (!user || user.email !== ADMIN_EMAIL) {
+        if (!user || !ADMIN_EMAIL || user.email !== ADMIN_EMAIL) {
             return NextResponse.redirect(new URL('/', request.url))
         }
     }
